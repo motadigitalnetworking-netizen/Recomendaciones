@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis recomendados · Yusmer Mota</title>
+<meta name="description" content="Lo que uso, lo que enseño y lo que recomiendo: moda, hogar, tecnología, belleza, viajes y mis cursos.">
+<meta property="og:title" content="Mis recomendados · Yusmer Mota">
+<meta property="og:description" content="Lo que uso, lo que enseño y lo que recomiendo.">
+<meta property="og:image" content="img/yus.jpg">
+<style>
+/* VOICE: Yus en primera persona, cercana y prudente: cuenta, no presiona.
+   IDEA: un tocador elegante donde ella deja a la vista lo que usa.
+   COLOUR and TYPE: burdeos profundo, marfil y dorado; Cormorant, Great Vibes y Montserrat.
+   LAYOUT: portada con su retrato en arco, filtros por rubro, tarjetas, aviso de afiliación. */
+@font-face{font-family:Corm;src:url(fonts/Corm.ttf);font-weight:300 700;font-display:swap}
+@font-face{font-family:Vibes;src:url(fonts/GreatVibes-Regular.ttf);font-display:swap}
+@font-face{font-family:Mont;src:url(fonts/Mont.ttf);font-weight:100 900;font-display:swap}
+:root{--wine:#5e1226;--wine2:#3d0a18;--gold:#d4af6a;--gold2:#a8843f;--ivory:#faf5ee;--ink:#2a1218;--soft:#7a5d63;--card:#fff;--line:#eadfce}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.6 Mont,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Corm,Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.script{font-family:Vibes,cursive;font-weight:400;color:var(--gold)}
+/* aviso superior */
+.top{background:var(--wine2);color:#e9d6c0;font-size:13px;text-align:center;padding:8px 16px}
+.top a{color:var(--gold)}
+/* portada */
+.hero{background:radial-gradient(80% 90% at 85% 20%,#7d1c35 0%,var(--wine) 45%,var(--wine2) 100%);color:var(--ivory);padding:clamp(40px,6vw,84px) 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,70px);align-items:center}
+.hero .script{font-size:clamp(34px,4.5vw,52px);display:block;margin-bottom:4px}
+.hero h1{font-size:clamp(46px,7vw,86px)}
+.hero p{font-size:clamp(16px,1.6vw,19px);color:#f0dfd0;max-width:52ch;margin:18px 0 26px}
+.arch{aspect-ratio:4/5;border-radius:999px 999px 24px 24px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 0 0 12px rgba(212,175,106,.14),0 40px 80px rgba(0,0,0,.45);max-width:400px;width:100%;margin-inline:auto}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.arch{max-width:280px;order:-1}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 24px;border-radius:999px;background:var(--gold);color:#2a1a06;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:600 15px Mont,sans-serif;transition:transform .2s,background .2s}
+.btn:hover{background:#e3c387;transform:translateY(-2px)}
+.btn.line{background:transparent;color:inherit;border:1.5px solid var(--gold)}
+.btn[aria-disabled=true]{background:#efe6d8;color:#9b8a7c;cursor:not-allowed;transform:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* tiendas */
+.stores{display:flex;gap:12px;flex-wrap:wrap}
+/* filtros */
+.bar{position:sticky;top:0;z-index:5;background:rgba(250,245,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;overflow-x:auto;flex:1 1 520px;padding-bottom:2px}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font:500 14px Mont,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--ivory)}
+.search{flex:0 1 240px;border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;font:14px Mont,sans-serif;background:#fff}
+/* secciones */
+section{padding:clamp(36px,5vw,64px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.head h2{font-size:clamp(32px,4.4vw,48px)}
+.head p{margin:6px 0 0;color:var(--soft);max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(94,18,38,.10)}
+.card .ph{aspect-ratio:4/3;background:linear-gradient(135deg,var(--wine),var(--wine2));position:relative;display:grid;place-items:center;color:var(--gold)}
+.card .ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.card .ph .icon{font-family:Corm,serif;font-size:58px;font-weight:600}
+.tag{position:absolute;bottom:12px;left:12px;z-index:1;background:rgba(255,255,255,.94);color:var(--wine);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600}
+.tag.mine{background:var(--gold);color:#2a1a06}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:25px}
+.card .store{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2);font-weight:600}
+.card p{margin:0;font-size:15px;color:var(--soft)}
+.card details{font-size:14px;color:var(--soft);border-top:1px dashed var(--line);padding-top:8px}
+.card summary{cursor:pointer;color:var(--wine);font-weight:600}
+.card .go{margin-top:auto;padding-top:6px}
+.card .go .btn{width:100%}
+.code{border:1.5px dashed var(--gold2);background:#fbf4e6;color:var(--wine);border-radius:12px;padding:8px 12px;font:500 14px Mont,sans-serif;cursor:pointer;text-align:left}
+.code b{letter-spacing:.08em}
+.empty{text-align:center;color:var(--soft);padding:40px 0}
+/* contacto y aviso */
+.dark{background:var(--wine2);color:var(--ivory)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
+.contact a{display:block;border:1px solid rgba(212,175,106,.4);border-radius:18px;padding:20px;text-decoration:none}
+.contact a:hover{border-color:var(--gold)}
+.contact b{font-family:Corm,serif;font-size:24px;display:block}
+.contact span{font-size:14px;color:#e2cdb9}
+.legal{font-size:13px;color:#cbb6a2;border-top:1px solid rgba(212,175,106,.25);margin-top:36px;padding-top:22px}
+.legal p{max-width:90ch}
+footer{background:#24060f;color:#b9a08d;font-size:13px;text-align:center;padding:18px}
+</style>
+</head>
+<body>
+
+<div class="top">Algunos enlaces de esta página son de afiliada: si compras a través de ellos, puedo recibir una comisión sin que pagues más. <a href="#aviso">Más información</a></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="script">lo que uso y recomiendo</span>
+      <h1>Mis recomendados</h1>
+      <p>Aquí junto lo que de verdad uso en mi día a día: moda, hogar, tecnología, belleza y viajes, además de mis propios cursos. Sin prisas: mira, compara y elige lo que te sirva.</p>
+      <div class="stores" id="stores"></div>
+    </div>
+    <div class="arch"><img src="img/yus.jpg" alt="Yusmer Mota sonriendo"></div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Filtrar por categoría">
+  <div class="wrap">
+    <div class="chips" id="chips" role="toolbar"></div>
+    <input class="search" id="q" type="search" placeholder="Buscar…" aria-label="Buscar en mis recomendados">
+  </div>
+</nav>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <div><h2 id="ttl">Todo</h2><p id="sub">Toca una categoría para ver solo lo que te interesa.</p></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>No hay nada con esa búsqueda todavía.</p>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <span class="script" style="font-size:40px">¿hablamos?</span>
+      <h2 style="font-size:clamp(32px,4.4vw,48px)">Si tienes dudas, escríbeme</h2>
+      <div class="contact">
+        <a href="https://wa.me/34614663872?text=Hola%20Yus%2C%20vengo%20de%20tu%20web%20de%20recomendados" target="_blank" rel="noopener"><b>Viajes y cruceros</b><span>WhatsApp 614 663 872 · Travel Mota Digital</span></a>
+        <a href="https://wa.me/34614663872?text=Hola%20Yus%2C%20quiero%20info%20de%20Estudia%20en%20Espa%C3%B1a" target="_blank" rel="noopener"><b>Estudia en España</b><span>Cuéntame tu perfil y te oriento</span></a>
+        <a href="https://wa.me/18297996007?text=Hola%20Yus%2C%20vengo%20de%20tu%20web" target="_blank" rel="noopener"><b>Inmuebles en RD</b><span>Mota Broker RD · 829-799-6007</span></a>
+      </div>
+
+      <div class="legal" id="aviso">
+        <p><b>Aviso de afiliación.</b> Algunos enlaces de esta página son enlaces de afiliada (por ejemplo de Amazon, SHEIN, Temu, Farmasi, Hotmart, inCruises, Sideshift o Payday). Si compras a través de ellos, puedo recibir una pequeña comisión, sin coste adicional para ti. Solo recomiendo lo que uso o conozco. Los precios y la disponibilidad los fija cada tienda y pueden cambiar: consúltalos siempre en su web antes de comprar.</p>
+        <p>En calidad de Afiliada de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
+        <p>Los cursos marcados como «Mío» son productos propios de Yusmer Mota, vendidos a través de Hotmart.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> Yusmer Mota · Tu historia no es tu excusa, es tu estrategia</footer>
+
+<script>
+/* ============================================================
+   EDITAR AQUÍ. Para añadir un producto, copia un bloque { … }
+   y cambia los datos. Si "url" está vacío, el botón sale como
+   "Enlace pendiente". "mio: true" = producto propio.
+   ============================================================ */
+/* Hoja de Google Sheets con los productos. Si la hoja no se puede leer,
+   la web usa la lista ENLACES de abajo como copia de seguridad. */
+const HOJA_ID = "1QQas7Fz82FXx-XE-s6zW9wOPD0olglLBrOss-RFiFpQ";
+
+const TIENDAS = [
+  {nombre:"Amazon", url:"https://a.co/d/0gDyWcVE"},   // tienda Amazon con productos y vídeos (otra página: https://a.co/d/0f97DHgB)
+  {nombre:"SHEIN",  url:"https://onelink.shein.com/63/6abyzet57xvq"},
+  {nombre:"Temu",   url:"https://temu.to/k/ea05cv79yu3"},
+  {nombre:"Farmasi", url:"https://www.farmasi.es/yummym"}
+];
+
+const CATEGORIAS = [
+  {id:"ropa",       nombre:"Moda y ropa",  frase:"Lo que me pongo y combino."},
+  {id:"hogar",      nombre:"Hogar",        frase:"Pequeñas cosas que hacen la casa más bonita y práctica."},
+  {id:"tecnologia", nombre:"Tecnología",   frase:"Lo que uso para grabar, editar y trabajar online."},
+  {id:"belleza",    nombre:"Belleza",      frase:"Herramientas y productos que uso en cejas y pestañas."},
+  {id:"viajes",     nombre:"Viajes",       frase:"Cómo viajo yo y lo que llevo en la maleta."},
+  {id:"cursos",     nombre:"Mis cursos",   frase:"Lo que enseño, paso a paso."},
+  {id:"creadoras",  nombre:"Gana creando", frase:"Las plataformas que uso para cobrar por crear contenido."}
+];
+
+let ENLACES = [
+  // --- Mis cursos (Hotmart) ---
+  {cat:"cursos", mio:true, tienda:"Hotmart", titulo:"Pestañas Pro", img:"img/pestanas.jpg",
+   texto:"Mi curso de extensiones de pestañas, con vídeos y ejercicios.",
+   porque:"Lo he enseñado en persona desde 2019. Aquí está todo, ordenado y con vídeo.", url:""},
+  {cat:"cursos", mio:true, tienda:"Hotmart", titulo:"Cejas Pro", img:"img/cejas.jpg",
+   texto:"Diseño, color y laminado de cejas, paso a paso.",
+   porque:"Es la técnica que uso en el salón, explicada con cortes de vídeo.", url:""},
+  {cat:"cursos", mio:true, tienda:"Hotmart", titulo:"Planificador de contenido", img:"img/planificador.jpg",
+   texto:"Organiza un año de contenido sin quedarte en blanco.",
+   porque:"Es el sistema con el que planifico mis propias redes.", url:"https://yummydigitalacademy.hotmart.host"},
+  // --- Belleza ---
+  {cat:"belleza", tienda:"Hotmart", titulo:"Método Cejas PRO 7D", img:"img/cejas7d.jpg",
+   texto:"Curso de Amilcar Castro que recomiendo para profundizar.",
+   porque:"Lo conozco y me parece un buen complemento si quieres ir más allá.", url:""},
+  {cat:"belleza", tienda:"Farmasi", titulo:"Catálogo Farmasi", icon:"❦",
+   texto:"Maquillaje y cuidado de la piel que uso a diario.",
+   porque:"Es mi catálogo personal: compras directo y te llega a casa.", url:"https://www.farmasi.es/yummym", boton:"Ver catálogo"},
+  {cat:"belleza", tienda:"Farmasi", titulo:"Hazte clienta Farmasi", icon:"✿",
+   texto:"Regístrate como clienta y compra con ventajas.", url:"https://www.farmasi.es/yummym/register/customer", boton:"Registrarme"},
+  {cat:"belleza", tienda:"Amazon", titulo:"Mis pinzas y cepillos", icon:"✦",
+   texto:"Las herramientas que tengo siempre en mi mesa de trabajo.", url:"https://a.co/d/0gDyWcVE", boton:"Ver en mi tienda Amazon"},
+  // --- Viajes ---
+  {cat:"viajes", tienda:"inCruises", titulo:"Membresía de cruceros", img:"img/crucero.jpg",
+   texto:"Cómo hago yo para viajar en crucero pagando menos.",
+   porque:"Soy socia y lo uso. Si te da curiosidad, te cuento cómo funciona sin compromiso.", url:""},
+  {cat:"viajes", tienda:"Amazon", titulo:"Lo que llevo en la maleta", icon:"✈",
+   texto:"Organizadores, adaptadores y básicos de viaje.", url:"https://a.co/d/0gDyWcVE", boton:"Ver en mi tienda Amazon"},
+  {cat:"viajes", tienda:"Asesoría", titulo:"Estudia en España", img:"img/madrid.jpg",
+   texto:"Yo estudié en Madrid. Te oriento con la estancia por estudios.",
+   porque:"Lo viví en primera persona en EUDE Business School.", url:"https://wa.me/34614663872?text=Hola%20Yus%2C%20quiero%20info%20de%20Estudia%20en%20Espa%C3%B1a", boton:"Escríbeme"},
+  // --- Moda, hogar y tecnología (cambia por tus productos) ---
+  {cat:"ropa", tienda:"SHEIN", titulo:"Mi ropa de SHEIN", icon:"♛",
+   texto:"Las prendas que más repito y combino.", codigo:"5X5R4", url:"https://onelink.shein.com/63/6abyzet57xvq"},
+  {cat:"ropa", tienda:"SHEIN", titulo:"Otro código SHEIN", icon:"♕",
+   texto:"Usa mi código al pagar.", codigo:"BPL55", url:"https://onelink.shein.com/63/6abyy1hcyezz"},
+  {cat:"ropa", tienda:"Amazon", titulo:"Bolsos y accesorios", icon:"◆",
+   texto:"Detalles que elevan cualquier look.", url:"https://a.co/d/0gDyWcVE", boton:"Ver en mi tienda Amazon"},
+  {cat:"hogar", tienda:"Temu", titulo:"Orden y decoración", icon:"⌂",
+   texto:"Organizadores y detalles bonitos para casa.", url:"https://temu.to/k/ea05cv79yu3"},
+  {cat:"hogar", tienda:"Amazon", titulo:"Cocina práctica", icon:"❖",
+   texto:"Lo que más uso en la cocina.", url:"https://a.co/d/0gDyWcVE", boton:"Ver en mi tienda Amazon"},
+  {cat:"tecnologia", tienda:"Amazon", titulo:"Mi kit para grabar", icon:"◉",
+   texto:"Aro de luz, trípode y micrófono con los que grabo mis vídeos.", url:"https://a.co/d/0gDyWcVE", boton:"Ver en mi tienda Amazon"},
+  {cat:"tecnologia", tienda:"Temu", titulo:"Accesorios para el móvil", icon:"▣",
+   texto:"Soportes, cables y fundas que me funcionan.", url:"https://temu.to/k/exksty3cj6q"},
+  // --- Gana con tu contenido ---
+  {cat:"creadoras", tienda:"Farmasi", titulo:"Beauty influencer Farmasi", icon:"✦",
+   texto:"Crea contenido de belleza y gana con tu propio catálogo.",
+   porque:"Es como trabajo yo con Farmasi. Si te da curiosidad, empieza por aquí.", url:"https://www.farmasi.es/yummym/register/beautyinfluencer", boton:"Quiero saber más"},
+  {cat:"creadoras", tienda:"Sideshift", titulo:"Sideshift (UGC)", icon:"◎",
+   texto:"Plataforma donde las marcas pagan por vídeos UGC.", url:"https://app.sideshift.app/r/YUSMERMOTATVDFXJ", boton:"Ver Sideshift"},
+  {cat:"creadoras", tienda:"Payday", titulo:"Payday (UGC)", icon:"◈",
+   texto:"Otra plataforma para cobrar por crear contenido.", url:"https://payday.social/apply?ref=YUSM9745", boton:"Ver Payday"}
+];
+
+/* ============ (no hace falta tocar nada debajo) ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let actual = "todo";
+
+$("#stores").innerHTML = TIENDAS.map(t => t.url
+  ? `<a class="btn line" href="${esc(t.url)}" target="_blank" rel="sponsored noopener">Mi tienda en ${esc(t.nombre)}</a>`
+  : `<span class="btn line" aria-disabled="true" style="opacity:.6">${esc(t.nombre)} · pronto</span>`).join("");
+
+const cats = [{id:"todo", nombre:"Todo", frase:"Toca una categoría para ver solo lo que te interesa."}, ...CATEGORIAS];
+$("#chips").innerHTML = cats.map(c => `<button class="chip" data-id="${c.id}" aria-pressed="${c.id==="todo"}">${esc(c.nombre)}</button>`).join("");
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  actual = b.dataset.id;
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+  history.replaceState(null, "", actual === "todo" ? location.pathname : "#" + actual);
+  pintar();
+});
+$("#q").addEventListener("input", pintar);
+$("#grid").addEventListener("click", e => {
+  const b = e.target.closest(".code"); if (!b) return;
+  navigator.clipboard?.writeText(b.dataset.code);
+  b.innerHTML = "¡Código <b>" + esc(b.dataset.code) + "</b> copiado!";
+});
+
+function tarjeta(e){
+  const rel = e.mio || e.tienda === "Asesoría" ? "noopener" : "sponsored noopener";
+  const tag = e.mio ? `<span class="tag mine">Mío</span>` : (e.tienda === "Asesoría" ? `<span class="tag">Servicio</span>` : `<span class="tag">Recomendado</span>`);
+  const media = e.img ? `<img src="${esc(e.img)}" alt="" loading="lazy">` : `<span class="icon">${esc(e.icon || "✦")}</span>`;
+  const btn = e.url
+    ? `<a class="btn" href="${esc(e.url)}" target="_blank" rel="${rel}">${esc(e.boton || (e.mio ? "Ver curso" : "Ver en " + e.tienda))}</a>`
+    : `<span class="btn" aria-disabled="true">Enlace pendiente</span>`;
+  return `<article class="card"><div class="ph">${tag}${media}</div><div class="body">
+    <span class="store">${esc(e.tienda)}</span><h3>${esc(e.titulo)}</h3><p>${esc(e.texto)}</p>
+    ${e.codigo ? `<button class="code" data-code="${esc(e.codigo)}">Código <b>${esc(e.codigo)}</b> · copiar</button>` : ""}
+    ${e.porque ? `<details><summary>Por qué lo recomiendo</summary>${esc(e.porque)}</details>` : ""}
+    <div class="go">${btn}</div></div></article>`;
+}
+
+function pintar(){
+  const q = $("#q").value.trim().toLowerCase();
+  const c = cats.find(x => x.id === actual);
+  $("#ttl").textContent = c.nombre; $("#sub").textContent = c.frase;
+  const lista = ENLACES.filter(e => (actual === "todo" || e.cat === actual) &&
+    (!q || (e.titulo + " " + e.texto + " " + e.tienda).toLowerCase().includes(q)));
+  $("#grid").innerHTML = lista.map(tarjeta).join("");
+  $("#empty").hidden = lista.length > 0;
+}
+
+const h = location.hash.slice(1);
+if (CATEGORIAS.some(c => c.id === h)) { actual = h; document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.id === h)); }
+$("#yr").textContent = new Date().getFullYear();
+pintar();
+
+/* ---- Leer productos de Google Sheets ---- */
+function csv(t){
+  const R=[];let r=[],c="",q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){ if(ch=='"'){ if(t[i+1]=='"'){c+='"';i++;} else q=false; } else c+=ch; }
+    else if(ch=='"') q=true; else if(ch==','){r.push(c);c="";}
+    else if(ch=='\n'){r.push(c);R.push(r);r=[];c="";} else if(ch!='\r') c+=ch; }
+  if(c||r.length){r.push(c);R.push(r);} return R;
+}
+function foto(u){
+  u=(u||"").trim(); const m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]+)/);
+  return m ? "https://drive.google.com/thumbnail?id="+m[1]+"&sz=w800" : u;
+}
+const norm = v => (v||"").toString().trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+if (HOJA_ID) fetch("https://docs.google.com/spreadsheets/d/"+HOJA_ID+"/gviz/tq?tqx=out:csv&cache="+Date.now())
+  .then(r => r.ok ? r.text() : Promise.reject(r.status))
+  .then(t => {
+    const [cab,...filas] = csv(t); const k = cab.map(norm);
+    const g = (f,n) => (f[k.indexOf(n)]||"").trim();
+    const lista = filas.filter(f => g(f,"titulo") && norm(g(f,"activo")) !== "no").map(f => ({
+      cat: norm(g(f,"categoria")), tienda: g(f,"tienda"), titulo: g(f,"titulo"), texto: g(f,"frase"),
+      porque: g(f,"por_que"), img: foto(g(f,"foto")), url: g(f,"enlace"), codigo: g(f,"codigo"),
+      boton: g(f,"boton"), mio: norm(g(f,"mio")) === "si", icon: "✦"
+    }));   // mismo orden que en la hoja
+    if (lista.length) { ENLACES = lista; pintar(); }
+  }).catch(() => {});
+</script>
+</body>
+</html>
