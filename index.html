@@ -44,6 +44,17 @@ h1,h2,h3{font-family:Corm,Georgia,serif;font-weight:600;line-height:1.05;margin:
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 /* tiendas */
 .stores{display:flex;gap:12px;flex-wrap:wrap}
+/* promo */
+.promo{background:linear-gradient(120deg,#321923,#501C2D 55%,#6a2238);color:var(--ivory);border-top:1px solid rgba(212,175,106,.35);border-bottom:1px solid rgba(212,175,106,.35)}
+.promo .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px 26px;align-items:center;padding-top:22px;padding-bottom:22px}
+.promo .big{font-family:Corm,serif;font-weight:700;font-size:clamp(48px,6vw,72px);line-height:.9;color:var(--gold)}
+.promo .script{font-size:28px;display:block;line-height:1}
+.promo h2{font-size:clamp(22px,2.6vw,30px);margin:2px 0 4px}
+.promo p{margin:0;font-size:14px;color:#e6d3c3}
+.promo .acts{display:flex;gap:10px;flex-wrap:wrap}
+.promo .code{background:transparent;color:var(--ivory);border-color:var(--gold)}
+.promo small{display:block;font-size:12px;color:#bfa79a;margin-top:6px}
+@media(max-width:760px){.promo .wrap{grid-template-columns:1fr;text-align:left}}
 /* filtros */
 .bar{position:sticky;top:0;z-index:5;background:rgba(250,245,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;gap:10px;align-items:center;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
@@ -103,6 +114,14 @@ footer{background:#24060f;color:#b9a08d;font-size:13px;text-align:center;padding
   </div>
 </header>
 
+<aside class="promo" id="promo" aria-label="Oferta destacada" hidden>
+  <div class="wrap">
+    <div class="big" id="pBig"></div>
+    <div><span class="script" id="pScript"></span><h2 id="pTit"></h2><p id="pTxt"></p><small id="pNota"></small></div>
+    <div class="acts"><button class="code" id="pCode"></button><a class="btn" id="pBtn" target="_blank" rel="sponsored noopener"></a></div>
+  </div>
+</aside>
+
 <nav class="bar" aria-label="Filtrar por categoría">
   <div class="wrap">
     <div class="chips" id="chips" role="toolbar"></div>
@@ -151,6 +170,21 @@ footer{background:#24060f;color:#b9a08d;font-size:13px;text-align:center;padding
 /* Hoja de Google Sheets con los productos. Si la hoja no se puede leer,
    la web usa la lista ENLACES de abajo como copia de seguridad. */
 const HOJA_ID = "1QQas7Fz82FXx-XE-s6zW9wOPD0olglLBrOss-RFiFpQ";
+
+/* Oferta destacada (franja bajo la portada). Para cambiarla desde la hoja,
+   añade una fila con categoria "promo": titulo, frase, codigo, enlace,
+   boton y en "por_que" la cifra grande (ej. -60%). */
+let PROMO = {
+  activo: true,
+  cifra: "-60%",
+  script: "¿eres nueva?",
+  titulo: "Regalo de bienvenida SHEIN al instalar la app",
+  texto: "Si es tu primera vez en SHEIN, descarga la app desde mi enlace y SHEIN te regala un paquete de cupones de bienvenida de hasta -60%.",
+  codigo: "5X5R4",
+  url: "https://onelink.shein.com/63/6abyzet57xvq",
+  boton: "Reclamar mi regalo",
+  nota: "Oferta de SHEIN para usuarios nuevos de la app. Condiciones y duración las fija SHEIN."
+};
 
 const TIENDAS = [
   {nombre:"Amazon", url:"https://a.co/d/0gDyWcVE"},   // tienda Amazon con productos y vídeos (otra página: https://a.co/d/0f97DHgB)
@@ -234,6 +268,22 @@ $("#stores").innerHTML = TIENDAS.map(t => t.url
   ? `<a class="btn line" href="${esc(t.url)}" target="_blank" rel="sponsored noopener">Mi tienda en ${esc(t.nombre)}</a>`
   : `<span class="btn line" aria-disabled="true" style="opacity:.6">${esc(t.nombre)} · pronto</span>`).join("");
 
+function pintarPromo(){
+  const P = PROMO, box = $("#promo");
+  if (!P || !P.activo || !P.titulo) { box.hidden = true; return; }
+  $("#pBig").textContent = P.cifra || ""; $("#pScript").textContent = P.script || "";
+  $("#pTit").textContent = P.titulo; $("#pTxt").textContent = P.texto || ""; $("#pNota").textContent = P.nota || "";
+  const c = $("#pCode"); c.hidden = !P.codigo; c.dataset.code = P.codigo || "";
+  c.innerHTML = "Código <b>" + esc(P.codigo) + "</b> · copiar";
+  const b = $("#pBtn"); b.hidden = !P.url; b.href = P.url || "#"; b.textContent = P.boton || "Ver oferta";
+  box.hidden = false;
+}
+$("#pCode").addEventListener("click", e => {
+  const b = e.currentTarget; navigator.clipboard?.writeText(b.dataset.code);
+  b.innerHTML = "¡Código <b>" + esc(b.dataset.code) + "</b> copiado!";
+});
+pintarPromo();
+
 const cats = [{id:"todo", nombre:"Todo", frase:"Toca una categoría para ver solo lo que te interesa."}, ...CATEGORIAS];
 $("#chips").innerHTML = cats.map(c => `<button class="chip" data-id="${c.id}" aria-pressed="${c.id==="todo"}">${esc(c.nombre)}</button>`).join("");
 $("#chips").addEventListener("click", e => {
@@ -304,7 +354,11 @@ if (HOJA_ID) fetch("https://docs.google.com/spreadsheets/d/"+HOJA_ID+"/gviz/tq?t
       boton: g(f,"boton"), mio: norm(g(f,"mio")) === "si",
       icon: ({ropa:"♛",hogar:"⌂",tecnologia:"◉",belleza:"✿",viajes:"✈",cursos:"✦",creadoras:"◈"})[norm(g(f,"categoria"))] || "✦"
     }));   // mismo orden que en la hoja
-    if (lista.length) { ENLACES = lista; pintar(); }
+    const promo = lista.find(e => e.cat === "promo");
+    if (promo) { PROMO = {activo:true, cifra: promo.porque, script: "oferta especial", titulo: promo.titulo,
+      texto: promo.texto, codigo: promo.codigo, url: promo.url, boton: promo.boton, nota: "Condiciones y duración las fija cada tienda."}; pintarPromo(); }
+    const productos = lista.filter(e => e.cat !== "promo");
+    if (productos.length) { ENLACES = productos; pintar(); }
   }).catch(() => {});
 </script>
 </body>
