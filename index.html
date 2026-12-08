@@ -301,7 +301,8 @@ if (HOJA_ID) fetch("https://docs.google.com/spreadsheets/d/"+HOJA_ID+"/gviz/tq?t
     const lista = filas.filter(f => g(f,"titulo") && norm(g(f,"activo")) !== "no").map(f => ({
       cat: norm(g(f,"categoria")), tienda: g(f,"tienda"), titulo: g(f,"titulo"), texto: g(f,"frase"),
       porque: g(f,"por_que"), img: foto(g(f,"foto")), url: g(f,"enlace"), codigo: g(f,"codigo"),
-      boton: g(f,"boton"), mio: norm(g(f,"mio")) === "si", icon: "✦"
+      boton: g(f,"boton"), mio: norm(g(f,"mio")) === "si",
+      icon: ({ropa:"♛",hogar:"⌂",tecnologia:"◉",belleza:"✿",viajes:"✈",cursos:"✦",creadoras:"◈"})[norm(g(f,"categoria"))] || "✦"
     }));   // mismo orden que en la hoja
     if (lista.length) { ENLACES = lista; pintar(); }
   }).catch(() => {});
