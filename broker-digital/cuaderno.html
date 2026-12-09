@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cuaderno interactivo · Broker Digital RD</title>
+<style>@font-face{font-family:"Cormorant Garamond";src:url(../fonts/Corm.ttf)}@font-face{font-family:"Great Vibes";src:url(../fonts/GreatVibes-Regular.ttf)}@font-face{font-family:Montserrat;src:url(../fonts/Mont.ttf)}</style>
+<style>
+:root{--b:#501C2D;--c:#321923;--g:#D9B65E;--gd:#a8853a;--m:#F4E9E5;--n:#171316}
+*{box-sizing:border-box}body{margin:0;font-family:Montserrat,Arial,sans-serif;background:var(--m);color:var(--c);font-size:15px;line-height:1.55}
+header{background:radial-gradient(120% 90% at 70% 10%,#6a2840,var(--b) 45%,var(--c) 85%);color:var(--m);text-align:center;padding:36px 18px 26px}
+header h1{font:600 40px/1 'Cormorant Garamond',serif;letter-spacing:.06em;margin:6px 0}
+.s{font-family:'Great Vibes',cursive;color:var(--g);font-size:28px}
+.k{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--g)}
+nav{position:sticky;top:0;background:var(--n);display:flex;overflow-x:auto;gap:4px;padding:8px;z-index:5}
+nav a{color:var(--m);text-decoration:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:99px;white-space:nowrap;border:1px solid rgba(217,182,94,.35)}
+main{max-width:860px;margin:auto;padding:12px 16px 60px}
+section{background:#fffaf7;border:1px solid #e2cbbf;border-radius:16px;padding:20px;margin-top:20px}
+h2{font:600 30px/1.1 'Cormorant Garamond',serif;color:var(--b);margin:4px 0 8px}
+h3{font:600 20px 'Cormorant Garamond',serif;color:var(--b);margin:16px 0 6px}
+.bar{height:12px;background:#ead8d1;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gd),var(--g));width:0;transition:.3s}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.day{display:flex;gap:8px;align-items:flex-start;background:var(--m);border-radius:10px;padding:9px;font-size:13px;cursor:pointer}
+.day input{accent-color:var(--b);width:18px;height:18px;flex:none}
+.day.done{background:#ecdcb5}
+label{font-size:13px;font-weight:600;color:var(--b);display:block;margin-top:10px}
+input[type=number],input[type=text],textarea{width:100%;padding:10px;border:1px solid #d6bdb3;border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:70px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.res div{background:var(--b);color:var(--m);border-radius:12px;padding:12px;text-align:center}
+.res b{display:block;font:600 30px 'Cormorant Garamond',serif;color:var(--g)}
+.res span{font-size:12px}
+.script{background:var(--m);border-left:3px solid var(--gd);border-radius:0 12px 12px 0;padding:12px 14px;margin-top:10px;font-style:italic}
+button{background:var(--b);color:var(--m);border:0;border-radius:99px;padding:8px 16px;font:600 12px Montserrat;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;margin-top:8px}
+button.alt{background:var(--g);color:var(--c)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}td,th{border:1px solid #e2cbbf;padding:6px}th{background:#ead8d1;color:var(--b);text-align:left}
+td input{border:0;padding:4px;background:transparent}
+.small{font-size:12px;color:#7d5a63}
+footer{text-align:center;font-size:12px;color:#7d5a63;padding:20px}
+footer a{color:var(--b)}
+</style></head><body>
+<header><div class="k">Cuaderno interactivo</div><h1>BROKER DIGITAL RD</h1><div class="s">30 captaciones en tu primer mes</div><p class="small" style="color:#e4cfc6">Todo lo que escribes se guarda solo en este dispositivo.</p></header>
+<nav><a href="#plan">Plan 30 días</a><a href="#ej">Ejercicios</a><a href="#embudo">Embudo</a><a href="#comision">Comisiones</a><a href="#guiones">Guiones</a><a href="#control">Control</a></nav>
+<main>
+
+<section id="plan"><div class="k" style="color:var(--gd)">Capítulo 9</div><h2>Plan de 30 días</h2>
+<p>Marca cada día al terminar tu rutina de 90 minutos.</p>
+<div class="bar"><i id="pbar"></i></div><p class="small" id="ptxt"></p>
+<div class="days" id="days"></div></section>
+
+<section id="ej"><div class="k" style="color:var(--gd)">Capítulos 1 a 3</div><h2>Tus ejercicios</h2>
+<label>Día 1 · Qué broker quiero ser en 30 días</label><textarea data-k="e1"></textarea>
+<label>Día 2 · Zona principal</label><input type="text" data-k="e2a">
+<label>Día 2 · Tipo de propiedad</label><input type="text" data-k="e2b">
+<label>Día 2 · Tipo de propietario y su motivo</label><input type="text" data-k="e2c">
+<label>Día 3 · Mi nueva bio (4 líneas)</label><textarea data-k="e3"></textarea>
+<label>Día 4 · 20 personas de mi círculo + 10 anuncios "dueño vende"</label><textarea data-k="e4" style="min-height:140px"></textarea>
+<label>Día 6 · 3 ganchos para mi primer reel</label><textarea data-k="e6"></textarea>
+</section>
+
+<section id="embudo"><div class="k" style="color:var(--gd)">Capítulo 8</div><h2>Calculadora de embudo</h2>
+<p>Pon tu meta y tus porcentajes. Te dice qué hacer cada día.</p>
+<div class="grid">
+<div><label>Meta de captaciones</label><input type="number" id="f_meta" value="30"></div>
+<div><label>Días de trabajo</label><input type="number" id="f_dias" value="26"></div>
+<div><label>% mensaje → conversación</label><input type="number" id="f_c1" value="30"></div>
+<div><label>% conversación → cita</label><input type="number" id="f_c2" value="40"></div>
+<div><label>% cita → captación</label><input type="number" id="f_c3" value="62"></div>
+</div>
+<div class="res"><div><b id="r_msg">–</b><span>mensajes al día</span></div><div><b id="r_conv">–</b><span>conversaciones al día</span></div><div><b id="r_cit">–</b><span>citas al día</span></div><div><b id="r_cap">–</b><span>captaciones al día</span></div></div>
+<p class="small" style="margin-top:10px">Porcentajes de ejemplo. Cámbialos por los tuyos al final de cada semana.</p></section>
+
+<section id="comision"><div class="k" style="color:var(--gd)">Capítulo 10</div><h2>Calculadora de comisiones</h2>
+<p>Combina ventas y alquileres hasta llegar a tu meta.</p>
+<div class="grid">
+<div><label>Meta (US$)</label><input type="number" id="m_meta" value="3000"></div>
+<div><label>Nº de ventas</label><input type="number" id="m_v" value="1"></div>
+<div><label>Precio medio venta (US$)</label><input type="number" id="m_pv" value="60000"></div>
+<div><label>% de comisión para ti</label><input type="number" id="m_pc" value="3" step="0.5"></div>
+<div><label>Nº de alquileres</label><input type="number" id="m_a" value="2"></div>
+<div><label>Renta mensual media (US$)</label><input type="number" id="m_r" value="600"></div>
+</div>
+<div class="res"><div><b id="m_tv">–</b><span>por ventas</span></div><div><b id="m_ta">–</b><span>por alquileres</span></div><div><b id="m_t">–</b><span>total</span></div><div><b id="m_pct">–</b><span>de tu meta</span></div></div>
+<p class="small" style="margin-top:10px">Ejemplo ilustrativo. Confirma porcentajes y reparto con tu oficina. No es una garantía de ingresos.</p></section>
+
+<section id="guiones"><div class="k" style="color:var(--gd)">Capítulo 5</div><h2>Guiones con botón copiar</h2>
+<label>Nombre del propietario</label><input type="text" id="g_nom" placeholder="Ej.: Carmen">
+<label>Tu zona</label><input type="text" id="g_zona" placeholder="Ej.: Santo Domingo Este">
+<div id="gl"></div></section>
+
+<section id="control"><div class="k" style="color:var(--gd)">Plantilla 1</div><h2>Control de captaciones</h2>
+<p class="small">Estados: nuevo · cita · captado · publicado · negociación · cerrado · frío</p>
+<div style="overflow-x:auto"><table id="tbl"><tr><th>#</th><th>Propietario</th><th>Zona</th><th>Tipo</th><th>Precio</th><th>Fuente</th><th>Estado</th></tr></table></div>
+<button class="alt" onclick="addRow()">+ Añadir fila</button> <button onclick="csv()">Descargar CSV para Google Sheets</button>
+<p class="small" id="cnt"></p></section>
+</main>
+<footer>© 2026 Yusmer Mota · Mota Broker RD · <a href="https://wa.me/18297996007">WhatsApp</a> · <a href="https://instagram.com/motabroker.rd">@motabroker.rd</a><br>Material educativo. Las cifras son metas y ejemplos, no garantía de resultados.</footer>
+<script>
+const S=JSON.parse(localStorage.getItem('bdrd')||'{}');const save=()=>localStorage.setItem('bdrd',JSON.stringify(S));
+const plan=["Cap. 1 + ejercicio","Cap. 2 · mi nicho","Cap. 3 · perfil y bio","Cap. 4 · lista de 30","Cap. 5 · primeros mensajes","Cap. 6 · primer reel","Cap. 7 · reunión","Cap. 8 · mis números","15 msj + 1 reel","15 msj + 1 café aliado","15 msj + carrusel","15 msj + seguimientos","15 msj + 1 reel","Revisión semana 2 + informes","Entrar en 3 grupos diáspora","15 msj + aporte en grupo","15 msj + reel ganador","Pedir referidos","15 msj + 1 café aliado","15 msj + carrusel","Revisión semana 3","Seguir a los «lo pienso»","Top 5 propiedades: fotos","15 msj + vídeo recorrido","15 msj + anuncio con filtro","Seguir a los «fríos»","15 msj + reel","15 msj + 1 café aliado","Completar fichas","Revisión del mes y plan mes 2"];
+const D=document.getElementById('days');S.d=S.d||[];
+plan.forEach((t,i)=>{const l=document.createElement('label');l.className='day';l.style.margin=0;l.innerHTML=`<input type="checkbox"><span><b>Día ${i+1}</b><br>${t}</span>`;const c=l.querySelector('input');c.checked=!!S.d[i];c.onchange=()=>{S.d[i]=c.checked;save();prog()};D.appendChild(l)});
+function prog(){const n=S.d.filter(Boolean).length;document.getElementById('pbar').style.width=(n/30*100)+'%';document.getElementById('ptxt').textContent=`${n} de 30 días completados (${Math.round(n/30*100)} %)`;[...D.children].forEach((l,i)=>l.classList.toggle('done',!!S.d[i]))}prog();
+document.querySelectorAll('[data-k]').forEach(e=>{e.value=S[e.dataset.k]||'';e.oninput=()=>{S[e.dataset.k]=e.value;save()}});
+const v=id=>+document.getElementById(id).value||0,o=(id,t)=>document.getElementById(id).textContent=t,f=n=>n.toLocaleString('es-DO',{maximumFractionDigits:0});
+function emb(){const cap=v('f_meta')/Math.max(v('f_dias'),1),cit=cap/(v('f_c3')/100||1),conv=cit/(v('f_c2')/100||1),msg=conv/(v('f_c1')/100||1);o('r_cap',cap.toFixed(1));o('r_cit',cit.toFixed(1));o('r_conv',conv.toFixed(1));o('r_msg',Math.ceil(msg))}
+function com(){const tv=v('m_v')*v('m_pv')*v('m_pc')/100,ta=v('m_a')*v('m_r'),t=tv+ta;o('m_tv',f(tv)+' $');o('m_ta',f(ta)+' $');o('m_t',f(t)+' $');o('m_pct',Math.round(t/Math.max(v('m_meta'),1)*100)+' %')}
+document.querySelectorAll('#embudo input').forEach(e=>e.oninput=emb);document.querySelectorAll('#comision input').forEach(e=>e.oninput=com);emb();com();
+const G=[["A · Propietario que publica solo","Hola, {n}. Vi tu propiedad en {z} en Marketplace. Trabajo esa zona y tengo una pregunta rápida: ¿estás abierto a trabajar con una broker si te llevo solo compradores filtrados, con forma de pago clara? Si no, no pasa nada, ¡te deseo una venta rápida!"],["B · Tu círculo","¡Hola, {n}! Te cuento una novedad: ahora me dedico a vender y alquilar propiedades en {z}. Si tú o alguien que conoces piensa vender o alquilar, me encantaría ayudar. Y si me recomiendas a alguien, te lo agradezco de corazón."],["C · Dominicano que vive fuera","Hola, {n}. Vi que tienes una propiedad en {z} y vives fuera. Ayudo a dominicanos en el exterior a vender o alquilar sin tener que viajar: me encargo de las visitas filtradas y te informo cada semana. ¿Te gustaría que te cuente cómo funciona?"],["D · Seguimiento","Hola de nuevo, {n}. Solo para no dejarte sin respuesta: si en algún momento quieres una valoración de tu propiedad sin compromiso, aquí estoy. ¡Feliz día!"],["E · «¿Cuánto cobras?»","Buena pregunta, {n}. Trabajo a comisión: solo cobro si la operación se cierra. El porcentaje depende de si es venta o alquiler y de si es en exclusiva. ¿Te parece si vemos la propiedad 15 minutos y te lo explico con números claros?"],["F · «Lo pienso»","Claro, {n}, es una decisión importante. ¿Qué te gustaría tener más claro para decidir: el precio, el plazo o cómo te voy a informar? Lo vemos ahora y te dejo todo por escrito."]];
+function gl(){const n=document.getElementById('g_nom').value||'[nombre]',z=document.getElementById('g_zona').value||'[zona]';document.getElementById('gl').innerHTML=G.map((g,i)=>`<h3>${g[0]}</h3><div class="script" id="gs${i}">${g[1].replaceAll('{n}',n).replaceAll('{z}',z)}</div><button onclick="cp(${i},this)">Copiar</button> <button class="alt" onclick="wa(${i})">Abrir en WhatsApp</button>`).join('')}
+function cp(i,b){navigator.clipboard.writeText(document.getElementById('gs'+i).textContent);b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1500)}
+function wa(i){open('https://wa.me/?text='+encodeURIComponent(document.getElementById('gs'+i).textContent))}
+['g_nom','g_zona'].forEach(id=>document.getElementById(id).oninput=gl);gl();
+S.t=S.t||Array.from({length:10},()=>Array(6).fill(''));const T=document.getElementById('tbl');
+function rt(){T.querySelectorAll('tr:not(:first-child)').forEach(r=>r.remove());S.t.forEach((r,i)=>{const tr=T.insertRow();tr.insertCell().textContent=i+1;r.forEach((c,j)=>{const inp=document.createElement('input');inp.value=c;inp.oninput=()=>{S.t[i][j]=inp.value;save();cnt()};tr.insertCell().appendChild(inp)})});cnt()}
+function addRow(){S.t.push(Array(6).fill(''));save();rt()}
+function cnt(){const c=S.t.filter(r=>/captad|publicad|negoci|cerrad/i.test(r[5])).length;o('cnt',`Captaciones activas: ${c} de 30`)}
+function csv(){const rows=[["#","Propietario","Zona","Tipo","Precio","Fuente","Estado"],...S.t.map((r,i)=>[i+1,...r])];const b=new Blob(["﻿"+rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='control-captaciones.csv';a.click()}
+rt();
+</script></body></html>
