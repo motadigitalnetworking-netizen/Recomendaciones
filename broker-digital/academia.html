@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Academia Broker Digital RD · Módulo 1</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Corm;src:url(../fonts/Corm.ttf);font-weight:300 700;font-display:swap}
+@font-face{font-family:Vibes;src:url(../fonts/GreatVibes-Regular.ttf);font-display:swap}
+@font-face{font-family:Mont;src:url(../fonts/Mont.ttf);font-weight:100 900;font-display:swap}
+:root{--b:#501C2D;--c:#321923;--g:#D9B65E;--gd:#a8853a;--m:#F4E9E5;--n:#171316;--w:#fffaf7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Mont,Arial,sans-serif;background:var(--m);color:var(--c);font-size:15.5px;line-height:1.6}
+a{color:var(--b)}
+.hero{background:radial-gradient(120% 90% at 75% 10%,#6a2840,var(--b) 45%,var(--c) 85%,var(--n));color:var(--m);padding:40px 20px 30px;text-align:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:-50%;background:radial-gradient(circle,rgba(217,182,94,.12),transparent 60%);animation:glow 9s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translate(20%,10%)}}
+.hero>*{position:relative;z-index:1}
+.k{font:600 11px Mont;letter-spacing:.3em;text-transform:uppercase;color:var(--g)}
+.hero h1{font:500 46px/1 Corm,serif;letter-spacing:.05em;margin:10px 0 4px}
+.s{font-family:Vibes,cursive;color:var(--g);font-size:30px}
+.arch{width:150px;height:200px;margin:18px auto 6px;border-radius:999px 999px 14px 14px;overflow:hidden;border:2px solid var(--g);box-shadow:0 0 0 7px rgba(217,182,94,.14)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.wrap{max-width:900px;margin:auto;padding:0 16px 60px}
+.card{background:var(--w);border:1px solid #e2cbbf;border-radius:18px;padding:20px;margin-top:18px;animation:up .5s ease both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h2{font:600 31px/1.1 Corm,serif;color:var(--b);margin:4px 0 8px}
+h3{font:600 21px Corm,serif;color:var(--b);margin:18px 0 6px}
+input[type=text],textarea{width:100%;padding:11px;border:1px solid #d6bdb3;border-radius:11px;font:inherit;background:#fff}
+textarea{min-height:90px}
+.btn{display:inline-block;background:var(--b);color:var(--m);border:0;border-radius:99px;padding:11px 20px;font:600 12px Mont;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:none;margin:8px 6px 0 0;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.g{background:var(--g);color:var(--c)}.btn.o{background:transparent;color:var(--b);border:1.5px solid var(--b)}
+.bar{height:12px;background:#ead8d1;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gd),var(--g));transition:width .6s}
+.lessons{display:grid;gap:10px;margin-top:14px}
+.li{display:flex;align-items:center;gap:14px;background:var(--m);border-radius:14px;padding:12px 14px;cursor:pointer;transition:.2s;border:1px solid transparent}
+.li:hover{border-color:var(--g);transform:translateX(3px)}
+.li .n{font:600 26px Corm;color:var(--gd);width:36px;text-align:center}
+.li .t{flex:1}.li .t b{display:block;color:var(--b)}.li .t span{font-size:12.5px;color:#7d5a63}
+.li .st{font-size:20px}
+.li.ok{background:#efe0bd}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.obj{background:var(--b);color:var(--m);border-radius:14px;padding:14px 16px;margin-top:10px}
+.obj b{color:var(--g)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.key div{background:var(--m);border-radius:12px;padding:12px;border-left:3px solid var(--gd);font-size:14px}
+.vid{aspect-ratio:16/9;background:linear-gradient(135deg,var(--c),var(--b));border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--m);text-align:center;margin-top:12px;overflow:hidden}
+.vid iframe{width:100%;height:100%;border:0}
+.quote{background:var(--m);border-left:3px solid var(--gd);border-radius:0 12px 12px 0;padding:12px 14px;margin-top:10px;font-style:italic}
+.q{margin-top:14px;background:var(--m);border-radius:14px;padding:14px}
+.q p{margin:0 0 8px;font-weight:600;color:var(--b)}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid #dcc4bb;border-radius:10px;padding:10px 12px;margin-top:6px;font:inherit;cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--g)}.opt.right{background:#e6f1e1;border-color:#6d9b5a}.opt.wrong{background:#f6dede;border-color:#b45a5a}
+.fb{font-size:13.5px;margin-top:8px;display:none}
+ul.chk{padding:0;list-style:none}ul.chk li{padding:6px 0 6px 30px;position:relative}ul.chk li:before{content:"✦";position:absolute;left:6px;color:var(--gd)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{border:1px solid #e2cbbf;padding:8px;text-align:left;vertical-align:top}th{background:#ead8d1;color:var(--b)}
+.cert{background:radial-gradient(120% 90% at 70% 10%,#6a2840,var(--b) 50%,var(--c));color:var(--m);text-align:center;border:3px double var(--g);border-radius:18px;padding:34px 20px}
+.cert h2{color:#fff6f2;font-size:40px}
+.hide{display:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--n);color:var(--g);padding:12px 20px;border-radius:99px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+footer{text-align:center;font-size:12px;color:#7d5a63;padding:24px}
+@media print{body *{visibility:hidden}.cert,.cert *{visibility:visible}.cert{position:fixed;inset:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<div class="hero"><div class="k">Academia Broker Digital RD</div><h1>MÓDULO 1</h1><div class="s">Agente digital diligente</div>
+<div class="arch"><img src="img/yus-laptop.jpg" alt="Yusmer Mota"></div><div class="k" style="color:#e9d8cf">con Yusmer Mota · Mota Broker RD</div></div>
+<div class="wrap">
+
+<!-- INICIO -->
+<div id="home">
+<div class="card" id="reg"><h2>Bienvenida, bienvenido</h2><p>Este módulo te forma como agente digital del equipo: cómo captar, atender, filtrar e informar con un estándar profesional. Son 10 lecciones cortas, cada una con su vídeo, ideas clave, un mini test y una tarea práctica.</p>
+<label><b>Tu nombre completo (saldrá en tu certificado)</b></label><input type="text" id="nombre" placeholder="Nombre y apellido">
+<button class="btn" onclick="regName()">Empezar</button></div>
+<div class="card"><div class="top"><div><div class="k" style="color:var(--gd)">Tu avance</div><h2 id="hola">Tu ruta</h2></div><div id="pct" style="font:600 34px Corm;color:var(--b)">0 %</div></div>
+<div class="bar"><i id="pbar"></i></div>
+<div class="lessons" id="list"></div>
+<div id="finalBox" style="margin-top:14px"></div>
+<button class="btn g" onclick="sendWA()">Enviar mi avance a Yusmer</button>
+<a class="btn o" href="cuaderno.html">Abrir cuaderno de trabajo</a></div>
+<div class="card"><h3 style="margin-top:0">El estándar del equipo</h3>
+<table><tr><th>Compromiso</th><th>Qué significa</th></tr>
+<tr><td>Respuesta rápida</td><td>Todo mensaje nuevo se responde en menos de 15 minutos en horario laboral.</td></tr>
+<tr><td>Nada sin ficha</td><td>Ninguna propiedad se publica sin ficha completa y autorización del propietario.</td></tr>
+<tr><td>Visitas filtradas</td><td>Ningún comprador visita sin haber respondido las preguntas de prefiltrado.</td></tr>
+<tr><td>Informe semanal</td><td>Cada propietario recibe un resumen el mismo día de cada semana.</td></tr>
+<tr><td>Números cada lunes</td><td>Cada agente envía mensajes, citas, captaciones y cierres de la semana.</td></tr>
+<tr><td>Ética</td><td>Nunca prometer plazos ni precios que no dependen de ti. Documentos siempre revisados por abogado o notario.</td></tr></table></div>
+</div>
+
+<!-- LECCIÓN -->
+<div id="lesson" class="hide"></div>
+
+</div>
+<footer>© 2026 Yusmer Mota · Mota Broker RD · Material interno de formación. No compartir fuera del equipo.<br>Las cifras son metas y ejemplos; no garantizan resultados.</footer>
+<div class="toast" id="toast"></div>
+<script>
+const L=[
+{t:"El agente digital diligente",d:"Tu rol, tu rutina y tu estándar",v:"",
+obj:"Entender qué hace un agente digital del equipo y cómo se organiza el día para ser constante.",
+txt:`<p>Un agente digital hace lo mismo que un agente tradicional (captar, presentar, filtrar y cerrar) pero usa el móvil como oficina y el contenido como vitrina. Lo que marca la diferencia no es el talento: es la <b>diligencia</b>. Responder rápido, documentar todo y dar seguimiento sin que te lo pidan.</p>
+<h3>Rutina diaria de 90 minutos</h3><table><tr><th>Bloque</th><th>Qué haces</th></tr><tr><td>30 min · prospección</td><td>15 mensajes nuevos a propietarios (dueño vende, círculo, diáspora).</td></tr><tr><td>30 min · contenido</td><td>Grabar o publicar 1 pieza: reel, carrusel o historia.</td></tr><tr><td>30 min · seguimiento</td><td>Responder, agendar citas, actualizar la planilla.</td></tr></table>`,
+key:["Captación = propiedad con autorización y ficha completa.","Diligencia vence a talento: rapidez + orden + seguimiento.","Lo que no está en la planilla, no existe."],
+quiz:[["¿Qué cuenta como captación en el equipo?",["Un propietario que dice «avísame si sale algo»","Una propiedad con autorización y ficha completa","Un anuncio que copiaste de Marketplace"],1,"Solo cuenta con autorización y ficha completa."],["¿Cuánto dura la rutina diaria mínima?",["90 minutos","10 minutos","4 horas"],0,"90 minutos: prospección, contenido y seguimiento."],["¿Qué distingue a un agente diligente?",["Tener mucha experiencia","Responder rápido, documentar y dar seguimiento","Publicar en muchos grupos"],1,"La constancia y el orden hacen la diferencia."]],
+tarea:"Escribe tu horario fijo para la rutina de 90 minutos (días y horas) y compártelo con Yusmer."},
+{t:"Tu nicho y tu propuesta",d:"A quién captas y por qué te eligen",v:"",
+obj:"Elegir una zona y un tipo de propietario, y explicar en una frase por qué deberían trabajar contigo.",
+txt:`<p>El equipo trabaja <b>propietarios de Santo Domingo Este y dominicanos en el exterior con propiedad en RD</b>. Dentro de eso, cada agente elige su microzona (por ejemplo Ensanche Ozama, Alma Rosa, San Isidro o Villa Faro) y un perfil de propietario.</p>
+<h3>Los 5 motivos de un propietario</h3><table><tr><th>Motivo</th><th>Lo que necesita oír</th></tr><tr><td>Vive fuera</td><td>"Te informo cada semana y nadie entra sin filtro."</td></tr><tr><td>Publicada hace meses</td><td>"El problema casi nunca es solo el precio."</td></tr><tr><td>Herencia</td><td>"Primero se ordena, después se vende."</td></tr><tr><td>Necesita liquidez</td><td>"Precio realista + compradores filtrados."</td></tr><tr><td>Inversionista</td><td>"Te muestro números, no promesas."</td></tr></table>
+<h3>Tu propuesta en una frase</h3><div class="quote">Ayudo a [tipo de propietario] de [zona] a [vender / alquilar] sin [su problema], con [tu diferencia].</div>`,
+key:["Una zona y un perfil: luego amplías.","Habla del problema del propietario, no de ti.","Tu propuesta cabe en una frase."],
+quiz:[["¿Por qué elegir un nicho?",["Para hablarle a alguien concreto y que se sienta identificado","Para tener menos clientes","Porque lo exige la ley"],0,"Si le hablas a todos, no le hablas a nadie."],["Un propietario que vive en Madrid necesita oír sobre todo…",["Que el precio es bajo","Que tendrá información semanal y visitas filtradas","Que hay mucha competencia"],1,"Su miedo es perder el control a distancia."],["La propuesta de valor debe…",["Durar un minuto","Caber en una frase","Incluir tu currículum"],1,"Clara y corta."]],
+tarea:"Escribe tu microzona, tu perfil de propietario y tu propuesta en una frase."},
+{t:"Perfil profesional",d:"Instagram y WhatsApp Business que dan confianza",v:"",
+obj:"Dejar listo un perfil que convenza a un propietario en 5 segundos.",
+txt:`<h3>Bio en 4 líneas</h3><div class="quote">🏡 Agente en [zona] · Equipo Mota Broker RD<br>🇪🇸🇩🇴 Vendo y alquilo tu propiedad aunque vivas fuera<br>✔️ Visitas solo con compradores filtrados<br>👇 Escríbeme "CASA"</div>
+<h3>Checklist</h3><ul class="chk"><li>Foto de perfil con tu cara y buena luz</li><li>Nombre con palabra clave: "Ana · Agente SDE"</li><li>Enlace wa.me con mensaje listo en la bio</li><li>Destacadas: Quién soy · Propiedades · Proceso · Testimonios · Diáspora</li><li>WhatsApp Business: horario, mensaje de bienvenida, respuestas rápidas y etiquetas (nuevo, cita, captado, frío)</li><li>Primeras 9 publicaciones: 3 de ti, 3 de propiedades, 3 de consejos</li></ul>`,
+key:["El propietario te investiga antes de responder.","WhatsApp Business con etiquetas = orden.","Tu cara genera más confianza que un logo."],
+quiz:[["¿Qué debe llevar la bio?",["Qué haces, para quién, tu diferencia y qué hacer ahora","Solo tu nombre","Una frase motivacional"],0,"Estructura de 4 líneas."],["¿Para qué sirven las etiquetas de WhatsApp Business?",["Para decorar","Para saber en qué punto está cada contacto","Para enviar spam"],1,"Nuevo, cita, captado, frío…"],["La foto de perfil ideal es…",["Un logo","Tu cara con buena luz","Una casa bonita"],1,"Las personas confían en personas."]],
+tarea:"Pega aquí tu nueva bio y el enlace de tu perfil."},
+{t:"Prospección: las 5 fuentes",d:"De dónde salen las captaciones",v:"",
+obj:"Trabajar cinco fuentes de propietarios cada semana y medir cuál funciona mejor.",
+txt:`<table><tr><th>Fuente</th><th>Cómo</th><th>Meta</th></tr>
+<tr><td>Dueño vende</td><td>Marketplace, grupos, Corotos, SuperCasas</td><td>10 mensajes/día</td></tr>
+<tr><td>Tu círculo</td><td>Mensaje personal a familia, amigos y ex clientes</td><td>50 en la semana 1</td></tr>
+<tr><td>Diáspora</td><td>Grupos de dominicanos en España y EE. UU.: aportar antes de ofrecer</td><td>3 aportes/semana</td></tr>
+<tr><td>Contenido</td><td>Reels y carruseles sobre el problema del propietario</td><td>4 piezas/semana</td></tr>
+<tr><td>Alianzas</td><td>Abogados, notarios, administradores, constructoras</td><td>2 cafés/semana</td></tr></table>
+<div class="obj"><b>Regla de oro:</b> no ofrezcas "vender su casa". Ofrece resolver su problema: tiempo, distancia, curiosos, papeles o precio.</div>`,
+key:["No dependas de una sola fuente.","Anota la fuente de cada contacto.","Aporta valor antes de ofrecer en grupos."],
+quiz:[["¿Qué haces primero en un grupo de diáspora?",["Publicar tus propiedades","Aportar valor (trámites, poderes, consejos)","Escribir por privado a todos"],1,"Primero confianza, luego oferta."],["¿Cuántos mensajes a «dueño vende» al día?",["2","10","100"],1,"10 al día es la meta base."],["¿Por qué anotar la fuente de cada contacto?",["Para saber qué fuente duplicar","Por obligación legal","No hace falta"],0,"Así decides dónde invertir tiempo."]],
+tarea:"Haz tu lista: 20 personas de tu círculo y 10 anuncios de dueño vende en tu microzona."},
+{t:"Conversación y guiones",d:"Qué decir, sin presionar",v:"",
+obj:"Usar los guiones del equipo y manejar las objeciones más comunes.",
+txt:`<h3>Primer mensaje a dueño vende</h3><div class="quote">Hola, [nombre]. Vi tu [apartamento] en [zona]. Trabajo esa zona y tengo una pregunta rápida: ¿estás abierto a trabajar con un agente si te llevo solo compradores filtrados, con forma de pago clara? Si no, no pasa nada, ¡te deseo una venta rápida!</div>
+<h3>Objeciones</h3><table><tr><th>Dice</th><th>Respondes</th></tr>
+<tr><td>"Lo vendo yo solo"</td><td>"Perfecto. Si en 30 días sigue publicada, ¿me permites mostrarte cómo filtro las visitas?"</td></tr>
+<tr><td>"¿Cuánto cobras?"</td><td>"Solo cobro si se cierra. Depende de venta o alquiler y de la exclusiva. ¿Lo vemos 15 minutos con números?"</td></tr>
+<tr><td>"Ya tengo otro agente"</td><td>"Genial. Si en algún momento quieres una segunda opinión, aquí estoy."</td></tr>
+<tr><td>"Lo pienso"</td><td>"Claro. ¿Qué te falta tener claro: precio, plazo o cómo te voy a informar?"</td></tr></table>
+<p>Regla: 1 mensaje + 1 seguimiento a los 3 días. Si no responde, pasa a "frío" y vuelves en 30 días.</p>`,
+key:["Pregunta, no presiones.","Cada objeción es una pregunta escondida.","1 mensaje + 1 seguimiento, nunca perseguir."],
+quiz:[["Si no responde al primer mensaje…",["Escribes cada día","Un seguimiento a los 3 días y luego «frío»","Lo bloqueas"],1,"Nunca perseguir."],["Ante «¿cuánto cobras?»…",["Das un número sin ver la propiedad","Explicas que solo cobras si se cierra y propones verla","Cambias de tema"],1,"Llévalo a una cita."],["«Lo pienso» suele significar…",["Que no le interesa nunca","Que le falta claridad en algo","Que quiere un descuento"],1,"Pregunta qué le falta."]],
+tarea:"Envía hoy 15 mensajes con los guiones y anota cuántas respuestas recibes."},
+{t:"Valoración y exclusiva",d:"La reunión que convierte",v:"",
+obj:"Llevar una reunión de 30-45 minutos que termine en autorización escrita.",
+txt:`<h3>Pasos</h3><ol><li><b>Escucha:</b> por qué vende, para cuándo, qué ha probado.</li><li><b>Recorre</b> la propiedad y toma notas.</li><li><b>Muestra</b> el plan de 3 pasos: preparar, presentar, filtrar.</li><li><b>Precio</b> con datos de 5 propiedades parecidas, no con opiniones.</li><li><b>Propón</b> exclusiva por un plazo (ej. 90 días) con informe semanal.</li></ol>
+<h3>Documentos que se piden</h3><ul class="chk"><li>Certificado de Título</li><li>Certificación de Estado Jurídico del inmueble</li><li>IPI / DGII si aplica</li><li>Cédula o pasaporte</li><li>Poder notarial apostillado si el dueño vive fuera</li><li>Plano o mensura, si existe</li></ul>
+<div class="obj"><b>Importante:</b> tú pides los documentos a tiempo; la revisión legal la hace un abogado o notario.</div>`,
+key:["Escuchar primero, proponer después.","Precio con datos de la zona.","Exclusiva con plazo y compromiso de informe."],
+quiz:[["¿En qué se basa el precio que propones?",["En tu intuición","En 5 propiedades parecidas de la zona","En lo que pida el propietario"],1,"Datos, no opiniones."],["Si el dueño vive en España y firma otra persona…",["No pasa nada","Se necesita poder notarial apostillado","Firma cualquiera"],1,"Revisado siempre por abogado o notario."],["¿Qué ofreces a cambio de la exclusiva?",["Nada","Plan claro, plazo e informe semanal","Garantía de venta"],1,"Nunca garantices la venta."]],
+tarea:"Haz una reunión (real o de práctica con un compañero) y completa una ficha de propiedad."},
+{t:"Preparar y publicar",d:"Fotos, ficha y anuncio con filtro",v:"",
+obj:"Publicar cada propiedad pensando en su comprador ideal y con preguntas de prefiltrado.",
+txt:`<h3>Antes de publicar</h3><ul class="chk"><li>Define el comprador ideal (quién, por qué, cómo paga)</li><li>Fotos con luz natural, horizontales, de la entrada hacia dentro</li><li>Vídeo recorrido de 30-60 s en vertical</li><li>Ficha completa: m², habitaciones, baños, parqueos, mantenimiento</li></ul>
+<h3>Anuncio con preguntas de filtro</h3><div class="quote">Apartamento de 3 hab. en [zona], ideal para familia joven que busca seguridad y cercanía a colegios. Para coordinar visita responde: 1) ¿Compras con financiamiento, efectivo o ambos? 2) ¿Para cuándo quieres mudarte? 3) ¿Quién más decide la compra?</div>`,
+key:["Se publica para una persona concreta.","Buenas fotos = más consultas de calidad.","Las preguntas de filtro ahorran visitas inútiles."],
+quiz:[["¿Para quién se escribe el anuncio?",["Para todo el mundo","Para el comprador ideal de esa propiedad","Para otros agentes"],1,"Una persona concreta."],["¿Para qué sirven las preguntas en el anuncio?",["Para filtrar antes de la visita","Para alargar el texto","Para el algoritmo"],0,"Filtran curiosos."],["Las fotos se hacen mejor…",["De noche con flash","Con luz natural y en horizontal","Solo de la fachada"],1,"Luz natural y orden."]],
+tarea:"Escribe el anuncio de una propiedad con sus 3 preguntas de filtro."},
+{t:"Filtrar y llevar visitas",d:"Solo entra quien puede comprar",v:"",
+obj:"Calificar a cada comprador antes de la visita y llevarla de forma profesional.",
+txt:`<h3>Las 4 preguntas de calificación</h3><table><tr><th>Pregunta</th><th>Por qué</th></tr><tr><td>¿Cómo vas a pagar?</td><td>Efectivo, financiamiento aprobado o por aprobar.</td></tr><tr><td>¿Para cuándo?</td><td>Urgencia real.</td></tr><tr><td>¿Quién decide?</td><td>Que vengan todos los que deciden.</td></tr><tr><td>¿Qué has visto ya?</td><td>Saber con qué te compara.</td></tr></table>
+<h3>Durante la visita</h3><ul class="chk"><li>Llega 10 minutos antes, abre ventanas y enciende luces</li><li>Muestra lo mejor al final</li><li>Pregunta: "¿Te imaginas viviendo aquí?"</li><li>Después, envía un resumen al propietario el mismo día</li></ul>`,
+key:["Sin calificación no hay visita.","Que vengan todos los que deciden.","Cada visita genera un informe al propietario."],
+quiz:[["Un comprador no dice cómo va a pagar…",["Lo llevas igual","Primero aclaras forma de pago","Le subes el precio"],1,"Sin calificación no hay visita."],["Después de cada visita…",["No haces nada","Envías resumen al propietario el mismo día","Esperas a que pregunte"],1,"Diligencia."],["¿Por qué preguntar quién decide?",["Para que vengan todos los que deciden","Por curiosidad","Para cobrar más"],0,"Evita segundas visitas innecesarias."]],
+tarea:"Escribe tu mensaje de calificación para WhatsApp con las 4 preguntas."},
+{t:"Seguimiento e informes",d:"El propietario siempre sabe qué pasa",v:"",
+obj:"Mantener informados a propietarios y contactos con un sistema simple.",
+txt:`<h3>Informe semanal al propietario</h3><div class="quote">Hola, [nombre]. Resumen de esta semana de tu propiedad: [nº] consultas, [nº] visitas filtradas. Comentarios de los visitantes: [resumen]. Mi recomendación: [acción]. ¡Seguimos!</div>
+<h3>Planilla del equipo</h3><p>Cada contacto va en la planilla con: fecha, propietario, zona, tipo, precio, fuente y estado (nuevo · cita · captado · publicado · negociación · cerrado · frío).</p>
+<h3>Números del lunes</h3><p>Cada lunes envías a Yusmer: mensajes, conversaciones, citas, captaciones y cierres de la semana anterior.</p>`,
+key:["Mismo día, cada semana.","La planilla es tu memoria.","Los números del lunes guían la semana."],
+quiz:[["¿Cada cuánto recibe informe el propietario?",["Cuando se venda","Cada semana, el mismo día","Nunca"],1,"Constancia = confianza."],["¿Qué se envía cada lunes?",["Fotos","Mensajes, conversaciones, citas, captaciones y cierres","Nada"],1,"Los números del equipo."],["Un contacto que no responde pasa a…",["Borrado","Frío, para volver en 30 días","Ganado"],1,"Nunca se pierde."]],
+tarea:"Redacta tu primer informe semanal (aunque sea de práctica)."},
+{t:"Números, metas y comisiones",d:"De 30 captaciones a 3.000 US$",v:"",
+obj:"Calcular cuántos mensajes y citas necesitas y cómo se convierte el inventario en comisiones.",
+txt:`<h3>Embudo de ejemplo para 30 captaciones al mes</h3><table><tr><th>Paso</th><th>Mes</th><th>Día (26)</th></tr><tr><td>Mensajes</td><td>400</td><td>≈ 15</td></tr><tr><td>Conversaciones (30 %)</td><td>120</td><td>≈ 5</td></tr><tr><td>Citas (40 %)</td><td>48</td><td>≈ 2</td></tr><tr><td>Captaciones (62 %)</td><td>30</td><td>≈ 1</td></tr></table>
+<h3>3 caminos a 3.000 US$</h3><ul class="chk"><li>1 venta de 100.000 US$ al 3 %</li><li>1 venta de 60.000 US$ al 3 % + 2 alquileres de 600 US$</li><li>1 alquiler de 3.000 US$/mes (zona premium o amueblado)</li></ul>
+<div class="obj"><b>Caso real:</b> Yusmer generó 19.000 US$ en comisiones en sus primeros 6 meses como broker. Es su resultado, no una garantía: cada resultado depende del trabajo, la zona y el mercado. Comisiones y reparto: según el acuerdo del equipo.</div>
+<p><a class="btn" href="cuaderno.html#embudo">Calculadora de embudo</a><a class="btn g" href="cuaderno.html#comision">Calculadora de comisiones</a></p>`,
+key:["Las captaciones son inventario; los cierres son ingresos.","Mezcla alquileres (rápidos) y ventas (más comisión).","Mide y ajusta cada semana."],
+quiz:[["¿Cuántos mensajes al día para 30 captaciones (ejemplo)?",["≈ 15","≈ 2","≈ 100"],0,"Con las conversiones del ejemplo."],["¿Por qué mezclar alquileres y ventas?",["Los alquileres cierran antes y las ventas dejan más comisión","No hay razón","Por moda"],0,"Equilibrio entre rapidez e importe."],["Los 19.000 US$ de Yusmer son…",["Una garantía para ti","Su resultado real, no una garantía","Un ejemplo inventado"],1,"Siempre con descargo."]],
+tarea:"Usa la calculadora y escribe tu meta del mes: captaciones, cierres y US$."}];
+const S=JSON.parse(localStorage.getItem('acad1')||'{}');S.done=S.done||{};S.q=S.q||{};S.t=S.t||{};const save=()=>localStorage.setItem('acad1',JSON.stringify(S));
+const $=id=>document.getElementById(id);
+function toast(m){$('toast').textContent=m;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),1800)}
+function regName(){const n=$('nombre').value.trim();if(!n)return toast('Escribe tu nombre');S.name=n;save();home();toast('¡Bienvenida/o, '+n.split(' ')[0]+'!')}
+function home(){$('lesson').classList.add('hide');$('home').classList.remove('hide');$('reg').classList.toggle('hide',!!S.name);$('hola').textContent=S.name?'Hola, '+S.name.split(' ')[0]:'Tu ruta';
+const n=Object.keys(S.done).length;$('pct').textContent=Math.round(n/L.length*100)+' %';setTimeout(()=>$('pbar').style.width=(n/L.length*100)+'%',50);
+$('list').innerHTML=L.map((l,i)=>`<div class="li ${S.done[i]?'ok':''}" onclick="open_(${i})"><div class="n">${String(i+1).padStart(2,'0')}</div><div class="t"><b>${l.t}</b><span>${l.d}</span></div><div class="st">${S.done[i]?'✅':'›'}</div></div>`).join('');
+$('finalBox').innerHTML=n===L.length?`<div class="cert" id="cert"><div class="k">Certificado de finalización</div><h2>${S.name||'Agente'}</h2><p>ha completado el <b>Módulo 1 · Agente digital diligente</b><br>de la Academia Broker Digital RD</p><div class="s" style="font-size:36px;margin-top:10px">Yusmer Mota</div><p style="font-size:12px;letter-spacing:.2em">MOTA BROKER RD · ${new Date().toLocaleDateString('es-DO')}</p></div><button class="btn" onclick="print()">Descargar certificado (PDF)</button>`:`<p style="font-size:13px;color:#7d5a63">Completa las 10 lecciones para desbloquear tu certificado.</p>`;scrollTo(0,0)}
+function open_(i){const l=L[i];$('home').classList.add('hide');const el=$('lesson');el.classList.remove('hide');
+const vid=l.v?`<div class="vid"><iframe src="${l.v}" allowfullscreen></iframe></div>`:`<div class="vid"><div><div class="s" style="font-size:34px">Vídeo de la lección</div><p style="font-size:13px;opacity:.8">Yusmer lo añadirá aquí muy pronto</p></div></div>`;
+el.innerHTML=`<div class="card"><div class="top"><button class="btn o" onclick="home()">‹ Volver</button><span class="k" style="color:var(--gd)">Lección ${i+1} de ${L.length}</span></div><h2>${l.t}</h2><div class="obj"><b>Objetivo ·</b> ${l.obj}</div>${vid}</div>
+<div class="card">${l.txt}</div>
+<div class="card"><h3 style="margin-top:0">Ideas clave</h3><div class="key">${l.key.map(k=>`<div>${k}</div>`).join('')}</div></div>
+<div class="card"><h3 style="margin-top:0">Mini test</h3>${l.quiz.map((q,j)=>`<div class="q"><p>${j+1}. ${q[0]}</p>${q[1].map((o,k)=>`<button class="opt" onclick="ans(${i},${j},${k},this)">${o}</button>`).join('')}<div class="fb" id="fb${j}"></div></div>`).join('')}</div>
+<div class="card"><h3 style="margin-top:0">Tarea práctica</h3><p>${l.tarea}</p><textarea id="tt" placeholder="Escribe aquí tu respuesta…">${S.t[i]||''}</textarea>
+<button class="btn" onclick="finish(${i})">Marcar lección como completada</button>${i<L.length-1?`<button class="btn o" onclick="open_(${i+1})">Siguiente lección ›</button>`:''}</div>`;
+$('tt').oninput=e=>{S.t[i]=e.target.value;save()};
+(S.q[i]||[]).forEach((k,j)=>{if(k!=null){const b=el.querySelectorAll('.q')[j].querySelectorAll('.opt')[k];ans(i,j,k,b,1)}});scrollTo(0,0)}
+function ans(i,j,k,b,silent){const q=L[i].quiz[j],ok=k===q[2];const box=b.parentElement;box.querySelectorAll('.opt').forEach((o,x)=>{o.classList.remove('right','wrong');if(x===q[2]&&ok)o.classList.add('right')});b.classList.add(ok?'right':'wrong');const fb=box.querySelector('.fb');fb.style.display='block';fb.innerHTML=(ok?'✅ ¡Correcto! ':'❌ Inténtalo otra vez. ')+(ok?q[3]:'');S.q[i]=S.q[i]||[];S.q[i][j]=ok?k:null;save()}
+function finish(i){const qs=S.q[i]||[];if(L[i].quiz.some((q,j)=>qs[j]!==q[2]))return toast('Responde bien el mini test primero');if(!(S.t[i]||'').trim())return toast('Completa la tarea práctica');S.done[i]=1;save();toast('¡Lección completada! ✨');i<L.length-1?open_(i+1):home()}
+function sendWA(){const n=Object.keys(S.done).length;let m=`Hola Yusmer, soy ${S.name||'[nombre]'}. Mi avance en el Módulo 1: ${n}/${L.length} lecciones.`;L.forEach((l,i)=>{if(S.t[i])m+=`\n\n${i+1}. ${l.t}:\n${S.t[i]}`});open('https://wa.me/18297996007?text='+encodeURIComponent(m.slice(0,3500)))}
+home();
+</script></body></html>
